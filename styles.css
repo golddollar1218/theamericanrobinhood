@@ -294,8 +294,51 @@ body {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to bottom, rgba(10, 31, 20, 0.7) 0%, rgba(10, 31, 20, 0.3) 40%, rgba(10, 31, 20, 0.85) 100%),
-    radial-gradient(ellipse at center, transparent 30%, rgba(10, 31, 20, 0.6) 100%);
+    linear-gradient(to bottom, rgba(10, 31, 20, 0.55) 0%, rgba(10, 31, 20, 0.25) 35%, rgba(10, 31, 20, 0.9) 100%),
+    radial-gradient(ellipse at 50% 40%, transparent 25%, rgba(10, 31, 20, 0.55) 100%);
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 220px 60px rgba(5, 10, 7, 0.85);
+  pointer-events: none;
+}
+
+.hero-mist {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(180, 210, 190, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 80%, rgba(160, 200, 170, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 85%, rgba(160, 200, 170, 0.08) 0%, transparent 50%);
+  animation: mist-drift 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes mist-drift {
+  0% { opacity: 0.5; transform: translateX(-2%); }
+  100% { opacity: 0.9; transform: translateX(2%); }
+}
+
+.hero-crest {
+  display: inline-block;
+  margin-bottom: 1.75rem;
+  animation: fade-up 1s ease 0.1s both;
+}
+
+.hero-crest img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 45px rgba(212, 168, 67, 0.45), 0 8px 30px rgba(0, 0, 0, 0.5);
+  animation: crest-float 5s ease-in-out infinite;
+}
+
+@keyframes crest-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 .hero-content {
@@ -504,9 +547,37 @@ body {
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
+/* Shared section background layer */
+.section {
+  isolation: isolate;
+}
+
+.section-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.section-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
 /* About */
 .about {
-  background: linear-gradient(180deg, var(--green-deep) 0%, var(--green-dark) 100%);
+  background: var(--green-deep);
+}
+
+.about .section-bg {
+  background-image: url("asset/bg-parchment.png");
+}
+
+.about .section-scrim {
+  background: linear-gradient(180deg, rgba(10,31,20,0.88) 0%, rgba(10,31,20,0.8) 50%, rgba(15,46,28,0.92) 100%);
 }
 
 .about-grid {
@@ -571,7 +642,8 @@ body {
   text-align: center;
   padding: 1.5rem 1rem;
   border: 1px solid rgba(212, 168, 67, 0.15);
-  background: rgba(26, 74, 46, 0.3);
+  background: rgba(15, 46, 28, 0.72);
+  backdrop-filter: blur(4px);
   transition: var(--transition);
 }
 
@@ -606,6 +678,14 @@ body {
   background: var(--green-dark);
 }
 
+.tokenomics .section-bg {
+  background-image: url("asset/bg-treasury.png");
+}
+
+.tokenomics .section-scrim {
+  background: linear-gradient(180deg, rgba(10,31,20,0.9) 0%, rgba(5,10,7,0.82) 50%, rgba(10,31,20,0.92) 100%);
+}
+
 .token-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -617,7 +697,8 @@ body {
   position: relative;
   padding: 2rem;
   border: 1px solid rgba(212, 168, 67, 0.15);
-  background: rgba(10, 31, 20, 0.5);
+  background: rgba(10, 31, 20, 0.78);
+  backdrop-filter: blur(5px);
   text-align: center;
   transition: var(--transition);
   overflow: hidden;
@@ -630,7 +711,7 @@ body {
 
 .token-card.featured {
   border-color: var(--gold);
-  background: rgba(26, 74, 46, 0.4);
+  background: rgba(26, 74, 46, 0.82);
 }
 
 .token-card-glow {
@@ -744,7 +825,15 @@ body {
 
 /* How to Buy */
 .buy {
-  background: linear-gradient(180deg, var(--green-dark) 0%, var(--green-deep) 100%);
+  background: var(--green-deep);
+}
+
+.buy .section-bg {
+  background-image: url("asset/bg-archery.png");
+}
+
+.buy .section-scrim {
+  background: linear-gradient(180deg, rgba(10,31,20,0.9) 0%, rgba(5,10,7,0.8) 50%, rgba(10,31,20,0.92) 100%);
 }
 
 .steps {
@@ -813,6 +902,14 @@ body {
   background: var(--green-dark);
 }
 
+.roadmap .section-bg {
+  background-image: url("asset/bg-castle.png");
+}
+
+.roadmap .section-scrim {
+  background: linear-gradient(180deg, rgba(10,31,20,0.9) 0%, rgba(5,10,7,0.85) 50%, rgba(10,31,20,0.92) 100%);
+}
+
 .timeline {
   position: relative;
   max-width: 700px;
@@ -868,6 +965,14 @@ body {
   color: var(--gold);
 }
 
+.timeline-content {
+  background: rgba(10, 31, 20, 0.68);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(212, 168, 67, 0.12);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+}
+
 .timeline-content h3 {
   font-family: var(--font-display);
   font-size: 1.2rem;
@@ -899,7 +1004,15 @@ body {
 
 /* Community */
 .community {
-  background: linear-gradient(180deg, var(--green-dark) 0%, var(--green-deep) 100%);
+  background: var(--green-deep);
+}
+
+.community .section-bg {
+  background-image: url("asset/bg-campfire.png");
+}
+
+.community .section-scrim {
+  background: linear-gradient(180deg, rgba(10,31,20,0.9) 0%, rgba(5,10,7,0.82) 50%, rgba(10,31,20,0.95) 100%);
 }
 
 .community-lead {
@@ -924,7 +1037,8 @@ body {
   align-items: center;
   padding: 2.5rem 1.5rem;
   border: 1px solid rgba(212, 168, 67, 0.15);
-  background: rgba(10, 31, 20, 0.5);
+  background: rgba(10, 31, 20, 0.78);
+  backdrop-filter: blur(5px);
   text-decoration: none;
   transition: var(--transition);
 }
